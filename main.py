@@ -20,9 +20,16 @@ ENTRY = (
 
 
 def main():
+    text = ENTRY.strip()
+    encoded = text.encode("utf-8")
+    if not (1 <= len(text) <= 1000):
+        raise SystemExit(f"entry must be 1-1000 characters, got {len(text)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(text)
+    # Round-trip check: what the grader reads must be exactly what we wrote.
+    with open("/output/entry.txt", "rb") as f:
+        assert f.read() == encoded, "entry.txt round-trip mismatch"
 
 
 if __name__ == "__main__":
